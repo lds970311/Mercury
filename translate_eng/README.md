@@ -42,35 +42,37 @@ pip install -r translate_eng/requirements.txt
 
 ## 运行
 
-所有命令均在**仓库根目录**执行。
+各脚本在 `translate_eng/src` 目录下直接运行：
 
 ```bash
+cd translate_eng/src
+
 # 预处理：产物齐全时直接复用
-python -m translate_eng.src.process
+python process.py
 
 # 强制统一重建词表和数据集
-python -m translate_eng.src.process --force
+python process.py --force
 
 # 训练（默认轮数见 config.py）
-python -m translate_eng.src.train
+python train.py
 
 # 自定义训练轮数
-python -m translate_eng.src.train --epochs 20
+python train.py --epochs 20
 
 # 贪心解码评估；--limit 可用于快速检查
-python -m translate_eng.src.evaluate --limit 100
+python evaluate.py --limit 100
 
 # 束搜索评估
-python -m translate_eng.src.evaluate --beam-size 5
+python evaluate.py --beam-size 5
 
 # 直接翻译一句话
-python -m translate_eng.src.predict --sentence "今天天气很好"
+python predict.py --sentence "今天天气很好"
 
 # 交互式翻译
-python -m translate_eng.src.predict --beam-size 5
+python predict.py --beam-size 5
 
 # 查看训练曲线
-tensorboard --logdir translate_eng/logs
+tensorboard --logdir ../logs
 ```
 
 ## 训练与检查点

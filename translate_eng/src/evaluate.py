@@ -5,11 +5,11 @@ from collections import Counter
 
 from tqdm import tqdm
 
-from .config import CHECKPOINT_PATH, DEVICE, TGT_VOCAB_PATH
-from .dataset import get_dataloader
-from .inference import beam_search_decode, greedy_decode
-from .model import load_checkpoint
-from .tokenizer import EnglishTokenizer
+from config import CHECKPOINT_PATH, DEVICE, TGT_VOCAB_PATH
+from dataset import get_dataloader
+from inference import beam_search_decode, greedy_decode
+from model import load_checkpoint
+from tokenizer import EnglishTokenizer
 
 
 def compute_bleu(reference_tokens: list[str], hypothesis_tokens: list[str]) -> float:
